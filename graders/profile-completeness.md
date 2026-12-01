@@ -27,7 +27,10 @@ any profile-authored lens units. It's the "is the profile ready?" ceremony, the 
 - **every row of the deterministic tier is present** in `check-commands.md` — filled, or declared n/a
   with a reason ([`../checks/README.md`](../checks/README.md#the-deterministic-tier-in-order) lists the
   rows). A row that is simply absent is a finding;
-- **the rubrics hook names all four review lenses** — feature · drift · docs-currency · simplicity.
+- **the rubrics hook names all four review lenses** — feature · drift · docs-currency · simplicity;
+- **every rule names its enforcement** — `python3 checks/enforcement_lint.py` exits 0: each rule of
+  `implement-profile.md` ends with an `enforced-by` tag naming a check or a review lens, and every check of
+  `checks/` is named by some rule ([`CONTRACT.md`](../profiles/CONTRACT.md#enforced-by--what-enforces-each-rule)).
 
 **A personal overlay** (`profiles/personal/<name>/`) — a *lighter* bar:
 - it's **additive-only** — flag any row/forbid that tries to *relax or remove* a domain/agnostic rule;
@@ -43,7 +46,7 @@ any profile-authored lens units. It's the "is the profile ready?" ceremony, the 
 
 Pass → the (composed) profile is admissible, Frame may run. Fail → list the offending slots / relaxations
 / malformed graders; the human fills them before proceeding. Deterministic where it can be (grep for
-`{TODO}`, path existence, row presence, "does a personal row weaken a domain rule?"); judgment only for
+`{TODO}`, path existence, row presence, `checks/enforcement_lint.py`, "does a personal row weaken a domain rule?"); judgment only for
 "is this slot *meaningfully* filled vs a placeholder sentence."
 
 ## Contract
@@ -51,7 +54,7 @@ Pass → the (composed) profile is admissible, Frame may run. Fail → list the 
 ```
 grade(profile-set, rubric=CONTRACT.md, context)
   → { pass, findings: [no-active-profile | empty-slot | dangling-ref | flag-unset | row-missing |
-                       relaxes-rule | malformed-grader | misfiled-check] }
+                       relaxes-rule | malformed-grader | misfiled-check | rule-unenforced] }
 ```
 
 Agnostic — no domain content. Validated against the three shipped domain profiles (`generic-saas`,

@@ -58,17 +58,17 @@ drift caught by the review's drift lens). See `check-commands.md` for the comman
 
 ## Special-lint (the domain forbids — `doctrine_lint.py --forbid`)
 
-- **no severity string literal** — `Severity.CRITICAL`, never `"critical"` (the `named-severity-constant` pattern, mechanically enforced). The enum definition is `doctrine: allow`.
+- **no severity string literal** — `Severity.CRITICAL`, never `"critical"` (the `named-severity-constant` pattern, mechanically enforced). The enum definition is `doctrine: allow`. `enforced-by: doctrine-lint`
 - *(no `no-print` rule — the engine has no request handlers; that's the SaaS profile's opinion.)*
 
 ## Conventions (the rubric of the review's drift lens)
 
-- **Missing data is an alert, never nominal** — every safety-critical signal has a `staleness-watchdog`; a gap must fire, not read as "fine."
-- **No bare thresholds** — every level rule carries hysteresis (fire at X, clear at X−h); a raw `>` that can flap is a finding.
-- **Severities are named constants** — `Severity.CRITICAL`, not the string `"critical"` or a magic number.
-- **Alerts are deduped** — a burst of one condition is one active alert with a count, not N.
-- **Timestamps are explicit and out-of-order-tolerant** — a late earlier sample must not resurrect a cleared alert.
-- **Comment doctrine** — state what the code *is*; why-not / history / ticket-ref belongs in the commit.
+- **Missing data is an alert, never nominal** — every safety-critical signal has a `staleness-watchdog`; a gap must fire, not read as "fine." `enforced-by: review:drift`
+- **No bare thresholds** — every level rule carries hysteresis (fire at X, clear at X−h); a raw `>` that can flap is a finding. `enforced-by: review:drift`
+- **Severities are named constants** — `Severity.CRITICAL`, not the string `"critical"` or a magic number. `enforced-by: doctrine-lint, review:drift`
+- **Alerts are deduped** — a burst of one condition is one active alert with a count, not N. `enforced-by: review:feature`
+- **Timestamps are explicit and out-of-order-tolerant** — a late earlier sample must not resurrect a cleared alert. `enforced-by: review:feature`
+- **Comment doctrine** — state what the code *is*; why-not / history / ticket-ref belongs in the commit. `enforced-by: doctrine-lint, review:drift`
 
 ## verify_means + false-green traps
 
