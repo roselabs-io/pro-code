@@ -73,3 +73,17 @@ profile is a GATE-0 failure.
   Dockerfile, no launch command — each is reported, never silently skipped.
 - **Scoped to the diff** where the check has a diff to scope to (coverage, deps, security); whole-repo
   runs are periodic jobs, not per-ticket gates.
+
+## Adding a check, grader, guide or skill
+
+A new check, grader, guide or skill is added when there is evidence that:
+
+- a meaningful failure has occurred, or is predictably high-risk;
+- the existing checks, review and guides do not catch it;
+- the cost of the addition (runtime, tokens, context, upkeep) is lower than the cost of the failure it prevents.
+
+The evidence is stated where the addition is made: the failing case, a review finding that repeated, or a measurement.
+
+Not written: generic engineering advice that a model follows without being told. A guide line that changes no behaviour is not added.
+
+A check that has not failed on any ticket over a long period is listed for a person to review. It is not removed or disabled automatically; the person decides whether it stays.
