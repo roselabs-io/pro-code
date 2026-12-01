@@ -76,6 +76,7 @@ checks/                            deterministic — README.md (the check/review
                                      coverage · dependencies · security · runtime-smoke ·
                                      browser (Playwright) · infra (build + boot) ·
                                      doctrine_lint.py (comment doctrine · test posture · forbids)
+                                     enforcement_lint.py (every profile rule names its check or review lens)
 graders/                           LLM judgment — review (every ticket, once) · on demand:
                                      profile-completeness (GATE 0) · frame-completeness · plan-completeness
 evals/                             mutation tests for the graders — README.md (the method) · build.py ·
