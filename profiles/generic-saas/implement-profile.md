@@ -61,17 +61,19 @@ type-check (advisory) · doctrine-lint · special-lint · codemod-check · **sec
 
 ## Special-lint (the domain forbids — `doctrine_lint.py --forbid`)
 
-- **no `print(` in app code** — use the structured `LOG` event log (the logs check reads it). The log module itself is `doctrine: allow`.
-- **no bare `except:`** — catch a specific type.
+- **no `print(` in app code** — use the structured `LOG` event log (the logs check reads it). The log module itself is `doctrine: allow`. `enforced-by: doctrine-lint`
+- **no bare `except:`** — catch a specific type. `enforced-by: doctrine-lint`
 
 ## Conventions (the rubric of the review's drift lens)
 
-- **Enforce at the boundary, not the UI** — authz/isolation checks live server-side; the client is convenience only.
-- **Auth fails closed** — a missing or invalid signing key **denies**; never a fallback to an unsigned / dev-open path (no dev-key fallback in the gated path). *(Promoted from the cold-run adversarial refutation.)*
-- **No magic numbers** — limits/TTLs/page-sizes are named config, not literals.
-- **Errors are typed + tiered** — a permission-denied returns the agreed status (404 for cross-tenant, not 403 that leaks existence); no bare 500s for expected failures.
-- **Tests live with the ticket** — not "later."
-- **Comment doctrine** — state what the code *is*; the why-not / history / ticket-ref belongs in the commit, never inline.
+- **Enforce at the boundary, not the UI** — authz/isolation checks live server-side; the client is convenience only. `enforced-by: review:drift`
+- **Auth fails closed** — a missing or invalid signing key **denies**; never a fallback to an unsigned / dev-open path (no dev-key fallback in the gated path). *(Promoted from the cold-run adversarial refutation.)* `enforced-by: security, review:drift`
+- **No magic numbers** — limits/TTLs/page-sizes are named config, not literals. `enforced-by: review:drift`
+- **Errors are typed + tiered** — a permission-denied returns the agreed status (404 for cross-tenant, not 403 that leaks existence); no bare 500s for expected failures. `enforced-by: review:drift`
+- **Dependencies are locked and audited** — a manifest change carries its lockfile update, and the shipped tree has no critical vulnerability. `enforced-by: deps`
+- **The app boots from its README command** — the launch command of the README's "Run it" section starts the process and it answers one request. `enforced-by: runtime-smoke`
+- **Tests live with the ticket** — not "later." `enforced-by: coverage, review:feature`
+- **Comment doctrine** — state what the code *is*; the why-not / history / ticket-ref belongs in the commit, never inline. `enforced-by: doctrine-lint, review:drift`
 
 ## verify_means + false-green traps
 

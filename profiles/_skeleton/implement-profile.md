@@ -30,7 +30,9 @@ checks the domain runs; fill the commands in `check-commands.md`. The row names 
 - **false_green_traps:** {TODO: where "green" lies here — the check-passes-but-broken class}
 
 ## Conventions / forbids *(may — the rubric of the review's drift lens)*
-{TODO: the domain's conventions + any `doctrine_lint --forbid` rules, or "none"}
+{TODO: the domain's conventions + any `doctrine_lint --forbid` rules, or "none". One top-level bullet per
+rule, ending with `` `enforced-by: <check row name or review:<lens>>` `` — see
+[`../CONTRACT.md`](../CONTRACT.md#enforced-by--what-enforces-each-rule).}
 
 ## Codemods *(may)*
 {TODO: the deterministic auto-fix transforms, or "none"}

@@ -63,26 +63,26 @@ Commands, thresholds, and allowlists live in this profile's [`check-commands.md`
 
 ## Special-lint (the domain forbids — `doctrine_lint.py --forbid`)
 
-- **no `print(` in app code** — use the structured `LOG` event log. The log module itself is `doctrine: allow`.
-- **no bare `except:`** — catch a specific type.
-- **no raw color / magic px in `web/src`** — style through the MUI theme + tokens, not inline hex or hard-coded pixels. The theme file is `doctrine: allow`.
-- **no `create_all(` in `app/`** — schema changes ship as Alembic migrations, not runtime table creation (dev-seed scripts are `doctrine: allow`).
-- **no DB *operations* (`session.execute/add/get/scalar/delete/flush/commit`) outside `app/repositories/`** — routers/services may *reference* the session type to thread it down, but must never query with it; a query above the repository is a layering breach.
+- **no `print(` in app code** — use the structured `LOG` event log. The log module itself is `doctrine: allow`. `enforced-by: doctrine-lint`
+- **no bare `except:`** — catch a specific type. `enforced-by: doctrine-lint`
+- **no raw color / magic px in `web/src`** — style through the MUI theme + tokens, not inline hex or hard-coded pixels. The theme file is `doctrine: allow`. `enforced-by: doctrine-lint`
+- **no `create_all(` in `app/`** — schema changes ship as Alembic migrations, not runtime table creation (dev-seed scripts are `doctrine: allow`). `enforced-by: doctrine-lint`
+- **no DB *operations* (`session.execute/add/get/scalar/delete/flush/commit`) outside `app/repositories/`** — routers/services may *reference* the session type to thread it down, but must never query with it; a query above the repository is a layering breach. `enforced-by: doctrine-lint`
 
 ## Conventions (the rubric of the review's drift lens)
 
-- **Layered, strictly** — routers parse/authorize/serialize; services hold logic; repositories own the DB session. No DB in a router/service; no logic in a repository.
-- **Async all the way** — no sync DB driver or blocking call in the async request path; one `AsyncSession` per request, not leaked above the repository.
-- **Enforce at the boundary, not the client** — authz/visibility checks live server-side; the React app is convenience only and must never be the thing that hides a draft.
-- **Auth fails closed** — a missing/invalid signing key or token **denies**; never a fallback to an unsigned/dev-open path. *(The generic-saas cold-run lesson, carried forward.)*
-- **Deny-by-default on ownership** — an unscoped query returns nothing; a non-owner target is 404, not a 403 that leaks existence.
-- **Migrations, not `create_all`** — every model change owes an Alembic migration; the shipped path never creates tables at runtime.
-- **Styling is theme-only** — MUI components + theme tokens; no raw hex, no magic px, responsive, works in light **and** dark; state is not colour-only (a11y). *(The styling discipline — brand-agnostic; the actual theme is example content.)*
-- **Errors are typed + tiered** — a permission-denied returns the chosen status (404 for a withheld resource); no bare 500s for expected failures.
-- **Views render their states** — every fetching view handles loading · empty · error, not just the happy path.
-- **No magic numbers** — limits/TTLs/page-sizes are named config, not literals.
-- **Tests live with the ticket** — not "later."
-- **Comment doctrine** — state what the code *is*; the why-not / history / ticket-ref belongs in the commit.
+- **Layered, strictly** — routers parse/authorize/serialize; services hold logic; repositories own the DB session. No DB in a router/service; no logic in a repository. `enforced-by: doctrine-lint, review:drift`
+- **Async all the way** — no sync DB driver or blocking call in the async request path; one `AsyncSession` per request, not leaked above the repository. `enforced-by: review:drift`
+- **Enforce at the boundary, not the client** — authz/visibility checks live server-side; the React app is convenience only and must never be the thing that hides a draft. `enforced-by: browser, review:drift`
+- **Auth fails closed** — a missing/invalid signing key or token **denies**; never a fallback to an unsigned/dev-open path. *(The generic-saas cold-run lesson, carried forward.)* `enforced-by: security, review:drift`
+- **Deny-by-default on ownership** — an unscoped query returns nothing; a non-owner target is 404, not a 403 that leaks existence. `enforced-by: review:feature`
+- **Migrations, not `create_all`** — every model change owes an Alembic migration; the shipped path never creates tables at runtime. `enforced-by: doctrine-lint, infra`
+- **Styling is theme-only** — MUI components + theme tokens; no raw hex, no magic px, responsive, works in light **and** dark; state is not colour-only (a11y). *(The styling discipline — brand-agnostic; the actual theme is example content.)* `enforced-by: doctrine-lint, review:drift`
+- **Errors are typed + tiered** — a permission-denied returns the chosen status (404 for a withheld resource); no bare 500s for expected failures. `enforced-by: review:drift`
+- **Views render their states** — every fetching view handles loading · empty · error, not just the happy path. `enforced-by: browser`
+- **No magic numbers** — limits/TTLs/page-sizes are named config, not literals. `enforced-by: review:drift`
+- **Tests live with the ticket** — not "later." `enforced-by: coverage, review:feature`
+- **Comment doctrine** — state what the code *is*; the why-not / history / ticket-ref belongs in the commit. `enforced-by: doctrine-lint, review:drift`
 
 ## verify_means + false-green traps
 

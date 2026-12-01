@@ -60,6 +60,14 @@ the two profile flags, never by omission — `deploys: true` runs infra (which s
 This table is the only place the order is written. [`skills/review-gate`](../skills/review-gate/SKILL.md),
 [`../docs/cold-rebuild.md`](../docs/cold-rebuild.md), the profile skeleton, and the harness `justfile` all point here.
 
+## Enforcement links
+
+[`enforcement_lint.py`](enforcement_lint.py) checks the profiles, not a diff, and is not a row of the tier.
+It is run with [profile-completeness](../graders/profile-completeness.md) (`python3 checks/enforcement_lint.py`).
+It reads the `enforced-by` tag of each rule of a domain profile
+([`../profiles/CONTRACT.md`](../profiles/CONTRACT.md#enforced-by--what-enforces-each-rule)) and reports a rule
+without one, a tag naming no check or lens, and a check of this directory that no rule names.
+
 ## Active-profile resolution
 
 Every check reads its row from `profiles/<active-profile>/check-commands.md`. The active profile is

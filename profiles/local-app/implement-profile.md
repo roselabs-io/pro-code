@@ -79,16 +79,16 @@ It declares schema-validation, codemod and infra *n/a* — see `check-commands.m
 
 ## Conventions / forbids *(may — the rubric of the review's drift lens)*
 - **One egress.** The remote model is called from one module; every call site outside it is a
-  finding. Forbid: `Anthropic(` outside `chain/llm.py`.
+  finding. Forbid: `Anthropic(` outside `chain/llm.py`. `enforced-by: doctrine-lint, review:boundary`
 - **Raw input is a variable, never a file.** No write of the un-redacted text; the trace holds the
-  redacted text and the mapping holds the values, in separate files.
+  redacted text and the mapping holds the values, in separate files. `enforced-by: review:boundary`
 - **Models by id.** `from_pretrained("<org>/<name>")` or an Ollama tag; a filesystem path only for
-  `data/models/`.
+  `data/models/`. `enforced-by: review:drift`
 - **A placeholder is preserved end to end.** Every `[TYPE_n]` in a draft exists in its input; a
-  draft that invents one is a finding (the distillation artefact).
+  draft that invents one is a finding (the distillation artefact). `enforced-by: review:feature`
 - **Structured output or no output.** A model call that expects JSON uses the schema-constrained
-  path and treats a non-`end_turn` stop as an error.
-- **Comment doctrine** — shared.
+  path and treats a non-`end_turn` stop as an error. `enforced-by: review:drift`
+- **Comment doctrine** — shared. `enforced-by: doctrine-lint, review:drift`
 
 ## Codemods *(may)*
 none — `ruff --fix` + `ruff format` as codemod-lite every gate.
