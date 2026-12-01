@@ -6,9 +6,10 @@ keeps reporting; its output still looks like work. The cases here are the tests 
 
 ## What this is, and is not
 
-In progress. Three cases exist, run on one model version, two samples per arm. This is not a
+In progress. Three grader cases exist, run on one model version, two samples per arm. This is not a
 test suite for the graders; it is the first measurement of which rubric lines a grader would
-behave differently without.
+behave differently without. Three guide cases ([Guide evals](#guide-evals-with-and-without)) exist and
+have not been run.
 
 | Grader | Rule tested | Intact | Rule deleted | Reads as | Status |
 |---|---|---|---|---|---|
@@ -320,4 +321,4 @@ shortlist, never as evidence.
 
 There is deliberately none. `claude plugin eval` is new and its documentation was already out of
 step with its own schema validator when this was written. Run the suite by hand when a rubric
-under `graders/` or `profiles/CONTRACT.md` changes.
+under `graders/`, `profiles/CONTRACT.md` or a profile guide named in `GUIDES` of `build.py` changes.

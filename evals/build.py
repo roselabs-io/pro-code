@@ -6,7 +6,7 @@ arm: the guide bullet (the default, or `--arm with`) or nothing (`--arm without`
 
 A grader's rubric is a file the orchestrator reads and injects into a fresh sub-agent; the eval
 sandbox cannot read the plugin's own source, so a case carries the rubric text in
-`append_system_prompt` instead. That copy drifts. Run this after editing a rubric or a template;
+`append_system_prompt` instead. That copy drifts. Run this after editing a rubric, a guide or a template;
 prompt.md is generated and never edited by hand.
 """
 
