@@ -40,7 +40,7 @@ Two kinds of feedback ([`checks/README.md`](checks/README.md) defines them):
 | [frame-completeness](graders/frame-completeness.md) | on demand, before the driver signs off Frame |
 | [plan-completeness](graders/plan-completeness.md) | on demand, before the driver signs off Plan |
 | [profile-completeness](graders/profile-completeness.md) (GATE 0) | on demand, when a profile or overlay is written or changed |
-| the evals ([`evals/`](evals/README.md)) | by hand, when a rubric changes; they call live models |
+| the evals ([`evals/`](evals/README.md)) | by hand, when a rubric or a guide changes; they call live models |
 
 Nothing in the pipeline runs a grader between phases, runs graders in parallel on a ticket, reviews a ticket a second time, or loops until a grader passes.
 
@@ -78,8 +78,8 @@ checks/                            deterministic — README.md (the check/review
                                      doctrine_lint.py (comment doctrine · test posture · forbids)
 graders/                           LLM judgment — review (every ticket, once) · on demand:
                                      profile-completeness (GATE 0) · frame-completeness · plan-completeness
-evals/                             mutation tests for the graders — README.md (the method) · build.py ·
-                                     one case per rule shown to steer
+evals/                             mutation tests for the graders and with/without-guide evals for profile guides — README.md (the method) ·
+                                     build.py · one case per rule shown to steer
 profiles/                          the guide/gate seam — domain overlays (CONTRACT.md is the hook list)
   generic-saas/                    API-only Python SaaS
   edge-telemetry/                  industrial telemetry + alerting, with a dashboard
