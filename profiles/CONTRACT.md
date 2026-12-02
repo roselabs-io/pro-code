@@ -117,6 +117,10 @@ reports a rule without a tag, an entry that matches none of the above, and a che
 row whose spec is a file of that directory) that no rule of any domain profile names. Personal overlays
 and `_skeleton` are not read.
 
+Limit: only top-level bullets under `## Conventions` and `## Special-lint` are rules for this lint. Bullets under
+`## Doctrines` (for example the test-posture rules of `saas-web`) and any other section are not read, so they carry
+no `enforced-by` tag and nothing checks that they name an enforcement.
+
 ## Composition — how the layers combine
 
 [`skills/review-gate`](../skills/review-gate/SKILL.md) composes, in order:
