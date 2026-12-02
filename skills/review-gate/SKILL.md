@@ -39,6 +39,11 @@ implement → [ auto-fix arm ] → [ checks, in order, short-circuit ]
 5. **Stop for the human.** The handoff lists every defect found before it, each with the layer that
    caught it (see Handoff format), every review finding as fixed (with the change) or open (with the
    reason), the final check results, and anything the author could not run.
+6. **On reopen, append the acceptance entry.** When the human reopens the ticket, the reopen note is
+   appended to that ticket's handoff as an `acceptance` entry with its `should have been caught by`
+   field (see Handoff format). The author drafts the field from the note; the human may correct it. The
+   next gate run on the reopened ticket starts from the handoff with that entry and carries it forward
+   in its own handoff, so the entry stays on the ticket until it is accepted.
 
 ## Rules
 
@@ -66,7 +71,7 @@ Each defect the gate found is listed with the layer that caught it:
 |---|---|
 | a check | the check's name, from the profile's `check-commands.md` (a red check, or a check the fix pass turned green) |
 | the review | the lens: feature, drift, docs-currency, simplicity, or the profile's lens unit |
-| human acceptance | the human's reopen note or open finding, with the field below |
+| human acceptance | the human's reopen note or open finding, appended to the handoff at step 6 when the ticket is reopened, with the field below |
 
 A defect caught at human acceptance passed every earlier layer. Its entry also states which rule
 should have caught it:
@@ -104,6 +109,8 @@ tighten.
 - Every check green and the review has no finding → handoff.
 - Every check green after the fix pass → handoff, with each finding fixed or open.
 - A check still red after the fix pass → handoff with the check reported red.
+- The human reopens the ticket → the reopen note is appended to the handoff as an `acceptance` entry
+  (step 6); the next run's handoff carries it forward.
 
 ## Promote repeated feedback
 
@@ -157,4 +164,11 @@ Handoff
   simplicity: unused TenantContext — caught by: review simplicity — fixed
   Summary: drift — fixed · docs-currency — fixed · simplicity — fixed. No open finding.
   The human runs the cross-tenant scenario and accepts or reopens the ticket.
+
+Reopened — the human: "the PATCH guard returns 404 for a missing row but 403 for another tenant's row,
+which reveals that the row exists"
+  appended to the handoff:
+  PATCH /projects/{id} answers 403 for another tenant's row — caught by: acceptance
+    should have been caught by: new rule: drift row "a cross-tenant request answers as a missing row"
+  The next gate run carries this entry forward in its handoff.
 ```
