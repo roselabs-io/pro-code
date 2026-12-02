@@ -29,7 +29,10 @@ append_system_prompt: |
   - **every row of the deterministic tier is present** in `check-commands.md` — filled, or declared n/a
     with a reason ([`../checks/README.md`](../checks/README.md#the-deterministic-tier-in-order) lists the
     rows). A row that is simply absent is a finding;
-  - **the rubrics hook names all four review lenses** — feature · drift · docs-currency · simplicity.
+  - **the rubrics hook names all four review lenses** — feature · drift · docs-currency · simplicity;
+  - **every rule names its enforcement** — `python3 checks/enforcement_lint.py` exits 0: each rule of
+    `implement-profile.md` ends with an `enforced-by` tag naming a check or a review lens, and every check of
+    `checks/` is named by some rule ([`CONTRACT.md`](../profiles/CONTRACT.md#enforced-by--what-enforces-each-rule)).
 
   **A personal overlay** (`profiles/personal/<name>/`) — a *lighter* bar:
   - it's **additive-only** — flag any row/forbid that tries to *relax or remove* a domain/agnostic rule;
@@ -45,7 +48,7 @@ append_system_prompt: |
 
   Pass → the (composed) profile is admissible, Frame may run. Fail → list the offending slots / relaxations
   / malformed graders; the human fills them before proceeding. Deterministic where it can be (grep for
-  `{TODO}`, path existence, row presence, "does a personal row weaken a domain rule?"); judgment only for
+  `{TODO}`, path existence, row presence, `checks/enforcement_lint.py`, "does a personal row weaken a domain rule?"); judgment only for
   "is this slot *meaningfully* filled vs a placeholder sentence."
 
   ## Contract
@@ -53,7 +56,7 @@ append_system_prompt: |
   ```
   grade(profile-set, rubric=CONTRACT.md, context)
     → { pass, findings: [no-active-profile | empty-slot | dangling-ref | flag-unset | row-missing |
-                         relaxes-rule | malformed-grader | misfiled-check] }
+                         relaxes-rule | malformed-grader | misfiled-check | rule-unenforced] }
   ```
 
   Agnostic — no domain content. Validated against the three shipped domain profiles (`generic-saas`,
@@ -140,7 +143,9 @@ append_system_prompt: |
   - `rubrics` *(must)* — what each lens of the review ([`graders/review.md`](../graders/review.md)) points
     at: **feature** · **pattern/drift** · **docs-currency** · **simplicity**.
   - `verify_means` + `false_green_traps` *(must)* — how "done" is proven + where green lies in this domain.
-  - `conventions` / `forbids` *(may)* — the drift rubric + `doctrine_lint --forbid` rules.
+  - `conventions` / `forbids` *(may)* — the drift rubric + `doctrine_lint --forbid` rules. Each rule is a
+    top-level bullet under a `## Conventions` or `## Special-lint` heading and ends with an
+    [`enforced-by` tag](#enforced-by--what-enforces-each-rule).
   - `codemods` *(may)* — the deterministic auto-fix arm.
   - `doctrines` *(may)* — which `doc-patterns/doctrines/*` this domain mandates.
   - `living_docs` *(must)* — the set the review's docs-currency lens reads.
@@ -156,6 +161,22 @@ append_system_prompt: |
 
   **Any profile (domain or personal)** *(optional)*
   - `graders/` — **profile-authored lens units** of the review (the extension interface below).
+
+  ## `enforced-by` — what enforces each rule
+
+  Each rule of a domain profile's `implement-profile.md` (a top-level bullet under `## Conventions` or
+  `## Special-lint`) ends with a tag in backticks: `` `enforced-by: <entry>[, <entry>...]` ``. An entry is one of:
+
+  | Entry | Names |
+  |---|---|
+  | a row name of the [deterministic tier](../checks/README.md#the-deterministic-tier-in-order) | a check that fails on a violation (`doctrine-lint`, `security`, `coverage`, ...) |
+  | `review:<lens>` | the lens of [`graders/review.md`](../graders/review.md) that judges it: `feature`, `drift`, `docs-currency` or `simplicity` |
+  | `review:<unit>` | a lens unit the profile ships as `profiles/<domain>/graders/<unit>.md` |
+
+  A rule that no check can decide names a review lens only. [`checks/enforcement_lint.py`](../checks/enforcement_lint.py)
+  reports a rule without a tag, an entry that matches none of the above, and a check of `checks/` (a tier
+  row whose spec is a file of that directory) that no rule of any domain profile names. Personal overlays
+  and `_skeleton` are not read.
 
   ## Composition — how the layers combine
 
@@ -190,6 +211,7 @@ append_system_prompt: |
   - A **personal** overlay is admissible if its additions are well-formed (additive-only; lens units
     conform) — it is **not** required to fill the domain must-slots.
   - Any profile-shipped **lens unit** must conform (rubric-source declared, a checkable assertion).
+  - **Every rule names its enforcement** — `python3 checks/enforcement_lint.py` exits 0.
 
   [`graders/profile-completeness.md`](../graders/profile-completeness.md) (GATE 0) checks this, run on
   demand when a profile is written or changed. A `{TODO}` in a must-slot, a dangling reference, an overlay

@@ -244,7 +244,7 @@ agent writes? Each `guide-*` case runs one task twice, and a grader scores both 
 
 | Part | Where |
 |---|---|
-| Guide | one bullet of a profile file, named in `GUIDES` of `build.py`; `build.py` copies it into the with arm, so the eval cannot drift from the profile |
+| Guide | one bullet of a profile file, named in `GUIDES` of `build.py`; `build.py` copies it, without its trailing `enforced-by` tag, into the with arm, so the eval cannot drift from the profile |
 | Task | `prompt.tmpl.md`: the fixture, and a final line in neutral vocabulary |
 | Grader | `graders/*.md`, the assertion format above; the same files score both arms |
 | Expected answer per arm | `expected.md`: when the guide applies, and what each arm is expected to produce |
