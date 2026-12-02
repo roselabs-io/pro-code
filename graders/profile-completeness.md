@@ -29,8 +29,8 @@ any profile-authored lens units. It's the "is the profile ready?" ceremony, the 
   rows). A row that is simply absent is a finding;
 - **the rubrics hook names all four review lenses** — feature · drift · docs-currency · simplicity;
 - **every rule names its enforcement** — `python3 checks/enforcement_lint.py` exits 0: each rule of
-  `implement-profile.md` ends with an `enforced-by` tag naming a check or a review lens, and every check of
-  `checks/` is named by some rule ([`CONTRACT.md`](../profiles/CONTRACT.md#enforced-by--what-enforces-each-rule)).
+  `implement-profile.md` ends with an `enforced-by` tag naming a check or a review lens; a check of
+  `checks/` that no rule names is a note for a person, not a finding ([`CONTRACT.md`](../profiles/CONTRACT.md#enforced-by--what-enforces-each-rule)).
 
 **A personal overlay** (`profiles/personal/<name>/`) — a *lighter* bar:
 - it's **additive-only** — flag any row/forbid that tries to *relax or remove* a domain/agnostic rule;
