@@ -68,13 +68,13 @@ The critical path Plan flagged is the wall-clock floor.
 
 Autopilot ends with one aggregated report:
 
-- 🟢 **shipped** — checks green; the review's findings each fixed or listed open.
+- 🟢 **shipped** — checks green; each defect listed in review-gate's [Handoff format](../review-gate/SKILL.md), with the layer that caught it.
 - 🟡 **drafted** — scaffolded; the human finishes the flagged part.
 - 🔴 **human-only** — not attempted.
 - ⚠️ **escalated** — the worker bailed at pickup, a check is still red after the attempt before the
   review (no review ran), or a check is still red after the fix pass.
 
-Every ticket goes to the human for acceptance. The report puts open findings, red checks, 🟡, 🔴 and ⚠️
+Every ticket goes to the human for acceptance, with its entries in the Handoff format of review-gate. The report puts open findings, red checks, 🟡, 🔴 and ⚠️
 first.
 
 ## Stopping conditions
