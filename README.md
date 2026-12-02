@@ -29,6 +29,7 @@ Two kinds of feedback ([`checks/README.md`](checks/README.md) defines them):
 3. **One independent review** — a fresh session that did not write the diff applies the feature, drift, docs-currency and simplicity lenses of [`graders/review.md`](graders/review.md), then any lens unit the profile ships, and reports every finding in one pass.
 4. **At most one fix pass** — the author addresses the findings once and the checks rerun. The review is not run again.
 5. **Stop for the human** — the handoff lists the check results and each defect with the layer that caught it (a check, a review lens, or human acceptance), each review finding as fixed or open, and, for a defect caught at acceptance, the rule that should have caught it. The human accepts the ticket or reopens it.
+6. **On reopen** — the reopen note is appended to the handoff as an `acceptance` entry with its should-have-been-caught-by field, and the next gate run on the ticket carries the entry forward.
 
 ### What runs automatically and what runs on demand
 
