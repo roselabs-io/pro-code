@@ -42,7 +42,7 @@ Per ticket, in order — and if any is missing, **push back to Plan before writi
 3. **Author** — code shaped to the design hook. The catalog is the *shape*; this code is the *adaptation*.
 4. **Verify + review** — hand the diff to [review-gate](../review-gate/SKILL.md): the checks in order, then one independent review, then at most one fix pass with the checks rerun.
 5. **Maintain the living docs** — your second job (below).
-6. **Hand off** — the check results and each review finding, fixed or open, for the human's acceptance.
+6. **Hand off** — in the [review-gate](../review-gate/SKILL.md) Handoff format: each defect with the layer that caught it, the check results and anything not run, for the human's acceptance.
 
 One ticket at a time.
 
@@ -81,4 +81,4 @@ Implement is the pipeline's main **spill producer** — reality bites here. **Gr
 
 ## Close — review-gate, not a self-review
 
-Implement closes by running the code through [review-gate](../review-gate/SKILL.md) and handing off the check results and each review finding, marked fixed or open. The human accepts the ticket or reopens it.
+Implement closes by running the code through [review-gate](../review-gate/SKILL.md) and handing off in review-gate's Handoff format: each defect with the layer that caught it. The human accepts the ticket or reopens it.
