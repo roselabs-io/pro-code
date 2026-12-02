@@ -36,8 +36,9 @@ implement → [ auto-fix arm ] → [ checks, in order, short-circuit ]
    pass.
 4. **At most one fix pass.** When the review has findings, the author addresses them in one pass and the
    checks rerun. The review is not run again.
-5. **Stop for the human.** The handoff lists every review finding as fixed (with the change) or open
-   (with the reason), the final check results, and anything the author could not run.
+5. **Stop for the human.** The handoff lists every defect found before it, each with the layer that
+   caught it (see Handoff format), every review finding as fixed (with the change) or open (with the
+   reason), the final check results, and anything the author could not run.
 
 ## Rules
 
@@ -56,6 +57,33 @@ implement → [ auto-fix arm ] → [ checks, in order, short-circuit ]
   decides on each open finding.
 - The human's acceptance is the last step. Green checks and a review with no open finding are evidence
   for that decision, not the decision.
+
+## Handoff format
+
+Each defect the gate found is listed with the layer that caught it:
+
+| Caught by | Recorded as |
+|---|---|
+| a check | the check's name, from the profile's `check-commands.md` (a red check, or a check the fix pass turned green) |
+| the review | the lens: feature, drift, docs-currency, simplicity, or the profile's lens unit |
+| human acceptance | the human's reopen note or open finding, with the field below |
+
+A defect caught at human acceptance passed every earlier layer. Its entry also states which rule
+should have caught it:
+
+- `existing rule: <check or rubric row>` — the rule exists and did not fire; the entry says why.
+- `new rule: <proposed check, rubric row or guide line>` — no rule covers it.
+- `none: product decision` — the defect is a choice the human made differently, not a missed rule.
+
+Acceptance is the human's verification of the verifiers: the human does not re-check what a check or
+the review already covered, and reads the handoff's layer column to see which layers ran.
+
+Format of one entry:
+
+```
+<defect> — caught by: check <name> | review <lens> | acceptance
+  (acceptance only) should have been caught by: existing rule <id> | new rule <proposal> | none: product decision
+```
 
 ## Composition — how the layers combine
 
@@ -79,7 +107,9 @@ tighten.
 
 ## Promote repeated feedback
 
-A finding that recurs across tickets is a missing check or guide. When it is mechanical, add a
+A finding that recurs across tickets is a missing check or guide. Defects caught at human acceptance
+whose entry says `new rule` or `existing rule` are the candidates; two of the same kind are enough to
+propose the check or guide line. When it is mechanical, add a
 `--forbid` row, a codemod or a check row to the profile; when it is judgment, add a line to the
 profile's `rubrics` or conventions. A new control is added for a failure that has occurred, not for one
 that might.
@@ -121,6 +151,10 @@ Fix pass (one)
   TenantContext removed. Checks rerun: all green.
 
 Handoff
-  drift — fixed · docs-currency — fixed · simplicity — fixed. No open finding.
+  tests: cross-tenant read returned 200 — caught by: check tests — fixed
+  drift: guard missing on PATCH — caught by: review drift — fixed
+  docs-currency: current-state.md stale, no decision record — caught by: review docs-currency — fixed
+  simplicity: unused TenantContext — caught by: review simplicity — fixed
+  Summary: drift — fixed · docs-currency — fixed · simplicity — fixed. No open finding.
   The human runs the cross-tenant scenario and accepts or reopens the ticket.
 ```

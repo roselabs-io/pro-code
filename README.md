@@ -28,7 +28,7 @@ Two kinds of feedback ([`checks/README.md`](checks/README.md) defines them):
 2. **Checks** — the profile's `check-commands.md` rows in the order of [`checks/README.md`](checks/README.md#the-deterministic-tier-in-order), stopping at the first red. The author makes one fix attempt on a red check; a check still red after it stops the run with no review.
 3. **One independent review** — a fresh session that did not write the diff applies the feature, drift, docs-currency and simplicity lenses of [`graders/review.md`](graders/review.md), then any lens unit the profile ships, and reports every finding in one pass.
 4. **At most one fix pass** — the author addresses the findings once and the checks rerun. The review is not run again.
-5. **Stop for the human** — the handoff lists the check results and each finding as fixed or open. The human accepts the ticket or reopens it.
+5. **Stop for the human** — the handoff lists the check results and each defect with the layer that caught it (a check, a review lens, or human acceptance), each review finding as fixed or open, and, for a defect caught at acceptance, the rule that should have caught it. The human accepts the ticket or reopens it.
 
 ### What runs automatically and what runs on demand
 
