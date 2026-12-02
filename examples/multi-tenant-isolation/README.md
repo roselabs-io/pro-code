@@ -45,7 +45,7 @@ python3 -c "import jwt,os; print(jwt.encode({'workspace_id':'A','role':'admin','
 curl -H "Authorization: Bearer $TOKEN" localhost:8000/projects
 ```
 
-`poetry install` writes `poetry.lock`. The lock file is not tracked (`.gitignore`); each `poetry install` resolves versions anew.
+`poetry install` writes `poetry.lock`. The lock file is not tracked (`.gitignore`); a checkout without `poetry.lock` resolves versions on its first `poetry install`, and later runs on that checkout use the local lock.
 
 ## Layout
 

@@ -38,7 +38,7 @@ memory (`current-state`, `backlog`, `decisions/`, `assumptions`).
    ```
    The dashboard serves on :8000; `GET /state` returns the per-signal JSON.
 
-`uv sync` writes `uv.lock`. The lock file is not tracked (`.gitignore`); each run of `uv sync` resolves versions anew.
+`uv sync` writes `uv.lock`. The lock file is not tracked (`.gitignore`); a checkout without `uv.lock` resolves versions on its first `uv sync`, and later runs on that checkout use the local lock.
 
 ## Layout
 
