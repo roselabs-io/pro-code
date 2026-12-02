@@ -31,8 +31,8 @@ append_system_prompt: |
     rows). A row that is simply absent is a finding;
   - **the rubrics hook names all four review lenses** — feature · drift · docs-currency · simplicity;
   - **every rule names its enforcement** — `python3 checks/enforcement_lint.py` exits 0: each rule of
-    `implement-profile.md` ends with an `enforced-by` tag naming a check or a review lens, and every check of
-    `checks/` is named by some rule ([`CONTRACT.md`](../profiles/CONTRACT.md#enforced-by--what-enforces-each-rule)).
+    `implement-profile.md` ends with an `enforced-by` tag naming a check or a review lens; a check of
+    `checks/` that no rule names is a note for a person, not a finding ([`CONTRACT.md`](../profiles/CONTRACT.md#enforced-by--what-enforces-each-rule)).
 
   **A personal overlay** (`profiles/personal/<name>/`) — a *lighter* bar:
   - it's **additive-only** — flag any row/forbid that tries to *relax or remove* a domain/agnostic rule;
@@ -174,8 +174,10 @@ append_system_prompt: |
   | `review:<unit>` | a lens unit the profile ships as `profiles/<domain>/graders/<unit>.md` |
 
   A rule that no check can decide names a review lens only. [`checks/enforcement_lint.py`](../checks/enforcement_lint.py)
-  reports a rule without a tag, an entry that matches none of the above, and a check of `checks/` (a tier
-  row whose spec is a file of that directory) that no rule of any domain profile names. Personal overlays
+  reports a rule without a tag and an entry that matches none of the above as findings. A check of `checks/` (a tier
+  row whose spec is a file of that directory) that no rule of any domain profile names is a `note:` line, not a
+  finding; a guide line is added for it only on the evidence of a failure it prevents
+  ([`checks/README.md`](../checks/README.md#adding-a-check-grader-guide-or-skill)). Personal overlays
   and `_skeleton` are not read.
 
   ## Composition — how the layers combine

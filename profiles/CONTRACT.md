@@ -113,8 +113,10 @@ Each rule of a domain profile's `implement-profile.md` (a top-level bullet under
 | `review:<unit>` | a lens unit the profile ships as `profiles/<domain>/graders/<unit>.md` |
 
 A rule that no check can decide names a review lens only. [`checks/enforcement_lint.py`](../checks/enforcement_lint.py)
-reports a rule without a tag, an entry that matches none of the above, and a check of `checks/` (a tier
-row whose spec is a file of that directory) that no rule of any domain profile names. Personal overlays
+reports a rule without a tag and an entry that matches none of the above as findings. A check of `checks/` (a tier
+row whose spec is a file of that directory) that no rule of any domain profile names is a `note:` line, not a
+finding; a guide line is added for it only on the evidence of a failure it prevents
+([`checks/README.md`](../checks/README.md#adding-a-check-grader-guide-or-skill)). Personal overlays
 and `_skeleton` are not read.
 
 Limit: only top-level bullets under `## Conventions` and `## Special-lint` are rules for this lint. Bullets under

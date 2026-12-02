@@ -66,7 +66,8 @@ This table is the only place the order is written. [`skills/review-gate`](../ski
 It is run with [profile-completeness](../graders/profile-completeness.md) (`python3 checks/enforcement_lint.py`).
 It reads the `enforced-by` tag of each rule of a domain profile
 ([`../profiles/CONTRACT.md`](../profiles/CONTRACT.md#enforced-by--what-enforces-each-rule)) and reports a rule
-without one, a tag naming no check or lens, and a check of this directory that no rule names.
+without one and a tag naming no check or lens as findings (exit 1). A check of this directory that no rule
+names is printed as a `note:` line and does not change the exit status; the note is listed for a person.
 
 ## Active-profile resolution
 

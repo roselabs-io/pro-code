@@ -9,11 +9,12 @@ where each entry is either
   - `review:<lens>`, a lens of `graders/review.md`, or `review:<unit>`, a lens unit that
     `profiles/<domain>/graders/<unit>.md` ships.
 
-Findings: a rule without a tag, an entry that names no check or lens, and a check of `checks/`
-(a tier row whose spec is a file of this directory) that no rule names.
+Findings: a rule without a tag and an entry that names no check or lens.
+Notes: a check of `checks/` (a tier row whose spec is a file of this directory) that no rule names.
+A note is printed with a `note:` prefix and does not change the exit status; it is listed for a person.
 
 Usage: enforcement_lint.py [repository-root]
-Exit 0 if clean, 1 if any finding.
+Exit 0 if there is no finding, 1 if any finding.
 """
 
 from __future__ import annotations
@@ -63,10 +64,11 @@ def rules(path: Path) -> list[tuple[int, str]]:
     return found
 
 
-def lint(root: Path) -> list[str]:
+def lint(root: Path) -> tuple[list[str], list[str]]:
     names, owned = tier(root)
     review = lenses(root)
     findings: list[str] = []
+    notes: list[str] = []
     named: set[str] = set()
     for profile in sorted((root / "profiles").glob("*/implement-profile.md")):
         if profile.parent.name.startswith("_"):
@@ -86,15 +88,15 @@ def lint(root: Path) -> list[str]:
                 else:
                     findings.append(f"{where}: `{entry}` is neither a check of the tier nor a review lens")
     for name in sorted(owned - named):
-        findings.append(f"checks/README.md: check `{name}` is named by no rule")
-    return findings
+        notes.append(f"note: checks/README.md: check `{name}` is named by no rule")
+    return findings, notes
 
 
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-    findings = lint(root)
-    for finding in findings:
-        print(finding)
+    findings, notes = lint(root)
+    for line in findings + notes:
+        print(line)
     return 1 if findings else 0
 
 
