@@ -28,6 +28,8 @@ open http://localhost:8080
 
 The demo admin is `demo@example.com` / `demo-password-please-change`. Stop with `just down`.
 
+The API's `uv.lock` is not tracked (`.gitignore`); the API image's Dockerfile copies it only when it exists, and resolves versions at build time otherwise.
+
 ## Configuration
 
 The api reads its settings from environment variables only (`api/app/core/config.py`); it reads no
