@@ -70,8 +70,6 @@ type-check (advisory) · doctrine-lint · special-lint · codemod-check · **sec
 - **Auth fails closed** — a missing or invalid signing key **denies**; never a fallback to an unsigned / dev-open path (no dev-key fallback in the gated path). *(Promoted from the cold-run adversarial refutation.)* `enforced-by: security, review:drift`
 - **No magic numbers** — limits/TTLs/page-sizes are named config, not literals. `enforced-by: review:drift`
 - **Errors are typed + tiered** — a permission-denied returns the agreed status (404 for cross-tenant, not 403 that leaks existence); no bare 500s for expected failures. `enforced-by: review:drift`
-- **Dependencies are locked and audited** — a manifest change carries its lockfile update, and the shipped tree has no critical vulnerability. `enforced-by: deps`
-- **The app boots from its README command** — the launch command of the README's "Run it" section starts the process and it answers one request. `enforced-by: runtime-smoke`
 - **Tests live with the ticket** — not "later." `enforced-by: coverage, review:feature`
 - **Comment doctrine** — state what the code *is*; the why-not / history / ticket-ref belongs in the commit, never inline. `enforced-by: doctrine-lint, review:drift`
 
