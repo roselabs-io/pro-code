@@ -51,6 +51,8 @@ Both carry the swagger *and* pass `doctrine_lint.py` — one line, stating what 
    poetry run uvicorn app.main:app --port 8000
    ```
 
+`poetry install` writes `poetry.lock`. The lock file is not tracked (`.gitignore`); each `poetry install` resolves versions anew.
+
 ## Layout
 
 ```

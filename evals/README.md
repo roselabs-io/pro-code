@@ -110,7 +110,7 @@ claude plugin eval . --case profile-completeness --ablation none --runs 1 \
   for containing X). Sonnet reads it correctly.
 - `--case` takes one case; it is not repeatable.
 - About 12 cents per run.
-- `--output-dir .data/evals/results` sets the directory for `aggregate-result.json`; the default is `evals/results/<timestamp>/`.
+- `--output-dir .data/evals/results` sets the directory for `aggregate-result.json`. Without it the tool writes `evals/results/<timestamp>/`, which `.gitignore` also lists; `.data/` is ignored as well, so the commands in this README leave nothing for `git status`.
 - `--json <path>` keeps the agent's response. The sandbox trace is deleted after the run and the
   results directory holds only scores and judge evidence.
 - `claude plugin eval` is not in Claude Code 2.1.4. The runs recorded in the sibling pipeline were

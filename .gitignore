@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# Runtime data, including eval results (--output-dir .data/evals/results)
+.data/
+# Default output of `claude plugin eval` when --output-dir is not given
+evals/results/
+
+# Lock files of the examples; each example's README states this
+examples/*/uv.lock
+examples/*/poetry.lock
+
+# Editors and tools
+.idea/
+.vscode/
+.DS_Store
