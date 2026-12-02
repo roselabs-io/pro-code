@@ -18,8 +18,8 @@ htmlcov/
 evals/results/
 
 # Lock files of the examples; each example's README states this
-examples/*/uv.lock
-examples/*/poetry.lock
+examples/**/uv.lock
+examples/**/poetry.lock
 
 # Editors and tools
 .idea/
