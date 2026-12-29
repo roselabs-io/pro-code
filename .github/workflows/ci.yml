@@ -1,0 +1,53 @@
+name: CI
+
+# Workflow of the public repository. It runs on GitHub-hosted runners and uses `GITHUB_TOKEN` only:
+# no other secret, no checkout of another repository.
+#
+# `gate` runs the doctrine lint over the tracked Python (without the linter itself) and byte-compiles the
+# tracked Python. It calls the commands directly: the export carries neither the `justfile` nor `tools/`, so
+# the link check and the secret scan of the private repository's `just gate` do not run here.
+# `release` runs on a tag `v*` after `gate` and creates a GitHub release for the tag with generated
+# notes. It builds no artefact; the release holds GitHub's source archives.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ['v*']
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: Deterministic gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Doctrine lint
+        run: python3 checks/doctrine_lint.py $(git ls-files '*.py' ':!checks/doctrine_lint.py')
+
+      - name: Byte-compile
+        run: python3 -c 'import sys; [compile(open(p, "rb").read(), p, "exec") for p in sys.argv[1:]]' $(git ls-files '*.py')
+
+  release:
+    name: Release
+    needs: gate
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes

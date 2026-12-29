@@ -1,0 +1,6 @@
+{"signal": "bearing_temp", "value": 70.0, "ts": 1000.0}
+{"signal": "discharge_pressure", "value": 7.0, "ts": 1000.0}
+{"signal": "flow_rate", "value": 40.0, "ts": 1000.0}
+{"signal": "bearing_temp", "value": 72.0, "ts": 1002.0}
+{"signal": "discharge_pressure", "value": 7.2, "ts": 1002.0}
+{"signal": "flow_rate", "value": 41.0, "ts": 1002.0}
